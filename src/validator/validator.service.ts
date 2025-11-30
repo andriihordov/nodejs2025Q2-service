@@ -38,15 +38,12 @@ export class Validator {
     try {
       await validateOrReject(obj);
     } catch (errors) {
-      httpExceptionThrower(
-        StatusCodes.BAD_REQUEST,
-        getMessage(
-          errors.map(
-            ({ property, constraints }) =>
-              `${property}: ${Object.values(constraints).join(', ')}`,
-          ),
-        ),
+      const message = getMessage();
+      const details = errors.map(
+        ({ property, constraints }) =>
+          `${property}: ${Object.values(constraints).join(', ')}`,
       );
+      httpExceptionThrower(StatusCodes.BAD_REQUEST, message, details);
     }
   }
   checkDBOutput(value: Record, param: string) {
