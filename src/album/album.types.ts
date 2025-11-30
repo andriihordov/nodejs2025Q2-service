@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import { IsNotEmpty, IsString, IsInt, Max } from 'class-validator';
 
 export interface Album {
   id: string;
@@ -11,7 +11,9 @@ export class AlbumDto {
   @IsNotEmpty()
   @IsString()
   name: string;
-  @IsNumber()
+  @IsNotEmpty()
+  @IsInt()
+  @Max(new Date().getFullYear())
   year: number;
   artistId: null;
   constructor(album: Partial<Album>) {

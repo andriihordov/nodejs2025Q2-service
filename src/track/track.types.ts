@@ -1,5 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  Min,
+  IsString,
+  isInt,
+  IsInt,
+} from 'class-validator';
 
 export interface Track {
   id: string;
@@ -14,7 +21,8 @@ export class TrackDto {
   name: string;
   artistId: null;
   albumId: null;
-  @IsNumber()
+  @Min(0)
+  @IsInt()
   duration: number;
   constructor(artist: Partial<Track>) {
     Object.assign(this, artist);
