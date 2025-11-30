@@ -4,12 +4,18 @@ import { Track } from '../track/track.types';
 import { Album } from '../album/album.types';
 import { deleteCascade } from '../utils/utils';
 
-export type Record = Artist | User | Album | Track;
+export type DBRecord = Artist | User | Album | Track;
 export type DBEntity = 'users' | 'artists' | 'albums' | 'tracks';
+type StorageMap = {
+  [K in DBEntity]: (DBRecord | string)[];
+};
+type IndexMap = {
+  [K in DBEntity]: Record<string, number>;
+};
 
 export class Storage {
-  #storage: {} = {};
-  #indexes: {} = {};
+  #storage: StorageMap = {} as StorageMap;
+  #indexes: IndexMap = {} as IndexMap;
   constructor(...storages: string[]) {
     storages.forEach((storage) => {
       this.#storage[storage] = [];
@@ -22,7 +28,7 @@ export class Storage {
   getIndex(entity: DBEntity) {
     return this.#indexes[entity];
   }
-  addRecord(entity: DBEntity, record: Record | string) {
+  addRecord(entity: DBEntity, record: DBRecord | string) {
     const storage = this.getStorage();
     const storageIndex = this.getIndex(entity);
     storage[entity].push(record);
@@ -41,7 +47,7 @@ export class Storage {
     if (cascade) {
       deleteCascade(storage, idRecord);
     }
-    for (let [index, value] of storage[entity].entries()) {
+    for (const [index, value] of storage[entity].entries()) {
       if (index === recordIndex) {
         delete storageIndex[idRecord];
       } else {
@@ -71,7 +77,7 @@ export class ExtendedStorage extends Storage {
     const recordIndex = storageIndex[idRecord];
     return storage[entity][recordIndex] ?? null;
   }
-  updateRecord(entity: DBEntity, record: Record) {
+  updateRecord(entity: DBEntity, record: DBRecord) {
     const storage = this.getStorage();
     const recordIndex = this.getIndex(entity);
     storage[entity][recordIndex[record.id]] = record;

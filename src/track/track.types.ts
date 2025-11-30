@@ -1,12 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import {
-  IsNotEmpty,
-  IsNumber,
-  Min,
-  IsString,
-  isInt,
-  IsInt,
-} from 'class-validator';
+import { IsNotEmpty, Min, IsString, IsInt } from 'class-validator';
 
 export interface Track {
   id: string;

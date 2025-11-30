@@ -5,7 +5,7 @@ import { Injectable } from '@nestjs/common';
 import { ValidationDtoClass } from '../validator/validator.types';
 import { ID } from 'src/validator/validator.types';
 import { errorMessages } from '../utils/utils';
-import { Record } from 'src/storage/storage';
+import { DBRecord } from 'src/storage/storage';
 
 @Injectable()
 export class Validator {
@@ -30,7 +30,7 @@ export class Validator {
     dto: T,
     validationOptions: {
       validationClass: ValidationDtoClass<T>;
-      getMessage: Function;
+      getMessage: () => string;
     },
   ) {
     const { validationClass, getMessage } = validationOptions;
@@ -46,14 +46,14 @@ export class Validator {
       httpExceptionThrower(StatusCodes.BAD_REQUEST, message, details);
     }
   }
-  checkDBOutput(value: Record, param: string) {
+  checkDBOutput(value: DBRecord, param: string) {
     if (!value)
       httpExceptionThrower(
         StatusCodes.NOT_FOUND,
         errorMessages.recordNotExist(param),
       );
   }
-  checkFavorite(value: Record, param: string) {
+  checkFavorite(value: DBRecord, param: string) {
     if (!value)
       httpExceptionThrower(
         StatusCodes.UNPROCESSABLE_ENTITY,
