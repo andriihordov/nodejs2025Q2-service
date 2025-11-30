@@ -5,7 +5,7 @@ import { errorMessages } from 'src/utils/utils';
 
 @Injectable()
 export class Auth {
-  checkUserPermissions(oldPassword: string, password: string) {
+  checkUserPermissions({ oldPassword, password }) {
     if (oldPassword !== password)
       httpExceptionThrower(
         StatusCodes.FORBIDDEN,

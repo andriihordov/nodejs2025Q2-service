@@ -49,7 +49,10 @@ export class UserService {
     });
     const user = this.crud.getRecord(entity, id) as User;
     this.validator.checkDBOutput(user, id);
-    this.auth.checkUserPermissions(user.password, dto.oldPassword);
+    this.auth.checkUserPermissions({
+      password: user.password,
+      oldPassword: dto.oldPassword,
+    });
     user.password = dto.newPassword;
     user.version += 1;
     user.updatedAt = Date.now();
