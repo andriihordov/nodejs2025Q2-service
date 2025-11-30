@@ -1,4 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
+import { Favorites } from 'src/favs/favorites.types';
 import { Storage, ExtendedStorage } from 'src/storage/storage';
 import { DBEntity, Record } from 'src/storage/storage';
 
@@ -7,13 +8,13 @@ export class CrudService {
   constructor(
     @Inject('COMMON_STORAGE') private readonly storage: ExtendedStorage,
   ) {}
-  getAllRecords(entity: DBEntity) {
+  getAllRecords(entity: DBEntity): Record[] {
     return this.storage.getAllRecords(entity);
   }
   createRecord(entity: DBEntity, record: Record) {
     return this.storage.addRecord(entity, record);
   }
-  getRecord(entity: DBEntity, id: string) {
+  getRecord(entity: DBEntity, id: string): Record {
     return this.storage.getRecord(entity, id);
   }
   updateRecord(entity: DBEntity, record: Record) {
@@ -26,7 +27,7 @@ export class CrudService {
 @Injectable()
 export class FavoritesCrudService {
   constructor(@Inject('FAVORITES_STORAGE') private readonly storage: Storage) {}
-  getAllRecords() {
+  getAllRecords(): Favorites {
     return this.storage.getAllRecords();
   }
   createRecord(entity: DBEntity, record: string) {
